@@ -1,0 +1,1 @@
+"""Fake user validation library."""
