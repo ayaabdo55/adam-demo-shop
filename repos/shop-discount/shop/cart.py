@@ -28,7 +28,7 @@ class Cart:
 
     def recalculate(self) -> None:
         # Recompute the cart total after any change.
-        base = self.total if self.discount_code else self.subtotal()
+        base = self.subtotal()
         if self.discount_code:
             self.total = apply_discount(base, self.discount_code)
         else:
