@@ -15,7 +15,10 @@ class Order:
 
 
 def place_order(order_id: str, cart: Cart, inventory: Inventory) -> Order:
+    totals: dict[str, int] = {}
     for item in cart.items:
-        inventory.reserve(item["sku"], item["qty"])
+        totals[item["sku"]] = totals.get(item["sku"], 0) + item["qty"]
+    for sku, qty in totals.items():
+        inventory.reserve(sku, qty)
     # TODO: send confirmation email (DEMO-110)
     return Order(order_id, list(cart.items), cart.total, cart.discount_code)

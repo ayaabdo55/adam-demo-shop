@@ -15,6 +15,11 @@ class Cart:
         return round_money(sum((i["price"] * i["qty"] for i in self.items), Decimal("0")))
 
     def add_item(self, sku: str, price: Decimal, qty: int = 1) -> None:
+        for item in self.items:
+            if item["sku"] == sku:
+                item["qty"] += qty
+                self.recalculate()
+                return
         self.items.append({"sku": sku, "price": Decimal(price), "qty": qty})
         self.recalculate()
 
