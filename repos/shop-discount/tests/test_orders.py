@@ -23,3 +23,12 @@ def test_out_of_stock():
     cart.add_item("A1", Decimal("10.00"), 2)
     with pytest.raises(OutOfStockError):
         place_order("o-2", cart, inv)
+
+
+def test_out_of_stock_remaining_quantity_message():
+    inv = Inventory({"A1": 2})
+    cart = Cart()
+    cart.add_item("A1", Decimal("10.00"), 2)
+    cart.add_item("A1", Decimal("10.00"), 1)
+    with pytest.raises(OutOfStockError, match="only 2 left"):
+        place_order("o-3", cart, inv)
